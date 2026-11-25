@@ -1,7 +1,8 @@
 <!DOCTYPE html>
-<html lang="kk" data-theme="brand">
+<html lang="kk" translate="no" data-theme="brand">
 <head>
 <meta charset="utf-8">
+<meta name="google" content="notranslate">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#FAF9F2">
@@ -1006,6 +1007,9 @@
 /* Кружок без цены (engine/kids/no-price.js): «Бағасы нақтыланады» вместо суммы — мельче цены */
   .kprice.kask .price-big { font-size: 22px; line-height: 1.2; letter-spacing: 0; }
 
+/* Группа без своей цены (engine/kids/groups-free.js): «Бағасы нақтыланады» вместо суммы — мельче цены */
+  .kprice.kask .price-big { font-size: 22px; line-height: 1.2; letter-spacing: 0; }
+
 /* ── Фото кружков (settings.clubPhotos; engine/kids/photos.js). Цвета — переменные: затемнение под белым текстом, окно просмотра ── */
   :root {
     --kp-on-photo: #FFFFFF; --kp-scrim: rgba(5, 30, 19, .86); --kp-scrim-0: rgba(5, 30, 19, 0); --kp-text-shadow: rgba(0, 0, 0, .45);
@@ -1198,7 +1202,7 @@ const priceData = {
     defaultLang: "kk",
     type: "kids",
     version: "1.0.0",
-    updatedAt: "2026-11-24",       // дата «Цены актуальны на»
+    updatedAt: "2026-11-25",       // дата «Цены актуальны на» (задание 04: цены кружков — записка центра 25.11.2026)
     // Превью ссылки (Open Graph); картинка — готовая assets/og-image.jpg (source/og/og-image.js, settings.ogImage.file)
     share: {
       title: "Ақылды Балақай — мектепке дайындық, бағалар",
@@ -1656,22 +1660,82 @@ const priceData = {
         {
           id: "suret",
           name: { ru: "Рисование", kk: "Сурет" },
-          // Текст центра: «Рисование вт чт 17:00, аптасына 2 күн 8 сабақ, 25 мың»; конец занятия не указан — расписания нет
+          // sverka, ждём ответ: текст центра 24.11 — «вт чт 17:00, аптасына 2 күн 8 сабақ, 25 мың»; записка центра 25.11.2026 —
+          // «Дс/Ср 17:00, 20 000». До ответа (задание 04) цены и дней на сайте нет — «Бағасы нақтыланады»
           perWeek: 2,
-          price: { amount: 25000, unit: "month" },
-          desc: { ru: "Вторник и четверг в 17:00, 8 занятий в месяц.", kk: "Сейсенбі мен бейсенбі 17:00, айына 8 сабақ." }
+          desc: { ru: "8 занятий в месяц.", kk: "Айына 8 сабақ." }
         },
+        // Кружки ниже — записка центра 25.11.2026 (задание 04, таблица prais-kruzhkov-dlya-centra-25-11-2026.docx): варианты
+        // «2 / 3 рет», «жеке / топпен» — группы внутри одной карточки (groups без schedule — engine/kids/groups-free.js);
+        // price кружка — меньшая из цен групп (для «от …» в списках). Группа без своей price — «Бағасы нақтыланады». Возраст — нет.
         {
           id: "matematika",
           name: { ru: "Математика", kk: "Математика" },
-          desc: { ru: "Для 2–11 классов.", kk: "2–11 сынып оқушыларына." }
+          price: { amount: 29000, unit: "month" },
+          desc: { ru: "Для 2–11 классов.", kk: "2–11 сынып оқушыларына." },
+          groups: [
+            { id: "3", name: { ru: "3 раза в неделю", kk: "Аптасына 3 рет" }, perWeek: 3, duration: 90, price: { amount: 39000, unit: "month" } },
+            { id: "2", name: { ru: "2 раза в неделю", kk: "Аптасына 2 рет" }, perWeek: 2, duration: 90, price: { amount: 29000, unit: "month" } }
+          ]
         },
-        { id: "kazakh", name: { ru: "Казахский язык", kk: "Қазақ тілі" } },
-        { id: "english", illustration: "kids-english", name: { ru: "Английский язык", kk: "Ағылшын тілі" } },
-        { id: "russian", name: { ru: "Русский язык", kk: "Орыс тілі" } },
-        { id: "chess", illustration: "kids-chess", name: { ru: "Шахматы", kk: "Шахмат" } },
-        { id: "dombyra", illustration: "kids-dombyra", name: { ru: "Домбра", kk: "Домбыра" } },
-        { id: "fortepiano", name: { ru: "Фортепиано", kk: "Фортепиано" } },
+        {
+          id: "kazakh",
+          name: { ru: "Казахский язык", kk: "Қазақ тілі" },
+          price: { amount: 25000, unit: "month" },
+          groups: [
+            { id: "3", name: { ru: "3 раза в неделю", kk: "Аптасына 3 рет" }, perWeek: 3, duration: 60, price: { amount: 35000, unit: "month" } },
+            { id: "2", name: { ru: "2 раза в неделю", kk: "Аптасына 2 рет" }, perWeek: 2, duration: 60, price: { amount: 25000, unit: "month" } }
+          ]
+        },
+        {
+          id: "english",
+          illustration: "kids-english",
+          name: { ru: "Английский язык", kk: "Ағылшын тілі" },
+          price: { amount: 25000, unit: "month" },
+          groups: [
+            { id: "3", name: { ru: "3 раза в неделю", kk: "Аптасына 3 рет" }, perWeek: 3, duration: 60, price: { amount: 30000, unit: "month" } },
+            { id: "2", name: { ru: "2 раза в неделю", kk: "Аптасына 2 рет" }, perWeek: 2, duration: 60, price: { amount: 25000, unit: "month" } }
+          ]
+        },
+        {
+          id: "russian",
+          name: { ru: "Русский язык", kk: "Орыс тілі" },
+          price: { amount: 25000, unit: "month" },
+          groups: [
+            { id: "3", name: { ru: "3 раза в неделю", kk: "Аптасына 3 рет" }, perWeek: 3, duration: 60, price: { amount: 35000, unit: "month" } },
+            { id: "2", name: { ru: "2 раза в неделю", kk: "Аптасына 2 рет" }, perWeek: 2, duration: 60, price: { amount: 25000, unit: "month" } }
+          ]
+        },
+        {
+          id: "chess",
+          illustration: "kids-chess",
+          name: { ru: "Шахматы", kk: "Шахмат" },
+          price: { amount: 30000, unit: "month" },
+          // «2 рет»: цена в записке неразборчива (25 или 28 тыс.), дни не известны — без price и schedule (sverka, ждём ответ)
+          groups: [
+            { id: "mwf", name: { ru: "3 раза в неделю (Пн · Ср · Пт)", kk: "Аптасына 3 рет (Дс · Ср · Жм)" }, perWeek: 3, duration: 60, price: { amount: 30000, unit: "month" },
+              schedule: { mon: ["17:30–18:30"], wed: ["17:30–18:30"], fri: ["17:30–18:30"] } },
+            { id: "2", name: { ru: "2 раза в неделю", kk: "Аптасына 2 рет" }, perWeek: 2, duration: 60 }
+          ]
+        },
+        {
+          id: "dombyra",
+          illustration: "kids-dombyra",
+          name: { ru: "Домбра", kk: "Домбыра" },
+          // Одна группа: Сс, Бс 17:00–18:00; цена в записке неразборчива (25 или 28 тыс.) — без price (sverka, ждём ответ)
+          perWeek: 2, duration: 60,
+          schedule: { tue: ["17:00–18:00"], thu: ["17:00–18:00"] }
+        },
+        {
+          id: "fortepiano",
+          name: { ru: "Фортепиано", kk: "Фортепиано" },
+          price: { amount: 25000, unit: "month" },
+          desc: { ru: "8 занятий в месяц.", kk: "Айына 8 сабақ." },
+          groups: [
+            { id: "jeke", name: { ru: "Индивидуально", kk: "Жеке" }, perWeek: 2, duration: 60, price: { amount: 30000, unit: "month" } },
+            { id: "top", name: { ru: "В группе", kk: "Топпен" }, perWeek: 2, duration: 60, price: { amount: 25000, unit: "month" } }
+          ]
+        },
         { id: "robot", illustration: "kids-robot", name: { ru: "Робототехника", kk: "Робототехника" } },
         { id: "mental", name: { ru: "Ментальная арифметика", kk: "Ментальды арифметика" } },
         {
@@ -4348,6 +4412,90 @@ renderItem = function (screen, cat, item, app) {
   box.appendChild(d);
 };
 
+// ─────────── Группы без расписания (25.11.2026, первое — akyldy-balakai) ───────────
+// Вставляет сборка (tools/build.js, место KIDS_GROUPS_FREE) только если у кружка есть группа без schedule (варианты «2 / 3 рет»,
+// «жеке / топпен», дни не известны); иначе кода нет и сайты остальных не меняются.
+//   В карточке выбор группы виден и без расписания (кнопки над «Кестесі нақтыланады»). У такого кружка подпись кнопки — только
+//   название группы, без слова ui.group («Топ / Группа»): в карточке, в программе и в WhatsApp (задание 04: «Аптасына 2 рет», «Жеке»).
+//   Группа без своей price не берёт цену кружка — ui.priceAsk («Бағасы нақтыланады»): в карточке, в программе, в WhatsApp;
+//   в итог «в месяц» не входит. В списках и на плитках (без группы) — «от» меньшей из цен групп со своей price.
+const GF_NO_PRICE = { amount: 0, unit: 'none' };
+function gfGrouped(item) { return (item.groups || []).length > 0; }
+const priceOfGroupsKnown = priceOf;
+priceOf = function (item, gid) {
+  if (!gfGrouped(item)) return priceOfGroupsKnown(item, gid);
+  const g = findGroup(item, gid);
+  return (g && g.price) || GF_NO_PRICE;
+};
+const priceTextGroupsKnown = priceText;
+priceText = function (item, gid) {
+  if (!gfGrouped(item) || !item.price) return priceTextGroupsKnown(item, gid);
+  if (gid !== undefined) {
+    const p = priceOf(item, gid);
+    return p.unit === 'none' ? t('priceAsk') : formatAmount(p.amount) + unitShort(p);
+  }
+  const ps = item.groups.filter(function (g) { return g.price && g.price.unit === item.price.unit; })
+    .map(function (g) { return g.price.amount; });
+  if (!ps.length) return t('priceAsk');
+  const lo = Math.min.apply(null, ps);
+  const text = formatAmount(lo) + unitShort(item.price);
+  return ps.some(function (a) { return a !== lo; }) ? fill(t('priceFrom'), { price: text }) : text;
+};
+// Кружок, у которого есть группа без расписания; подписи кнопок групп — без слова «Топ / Группа»
+function gfFree(item) { return (item.groups || []).some(function (g) { return !g.schedule; }); }
+function gfLabels(gs, item) {
+  if (!gs || !gfFree(item)) return;
+  Array.prototype.forEach.call(gs.querySelectorAll('button'), function (b, i) { if (item.groups[i]) b.textContent = loc(item.groups[i].name); });
+}
+const scheduleBlockGroupsKnown = scheduleBlock;
+scheduleBlock = function (cat, item) {
+  const box = scheduleBlockGroupsKnown(cat, item);
+  if ((item.groups || []).length < 2) return box;
+  if (box.querySelector('.kgroups')) { gfLabels(box.querySelector('.kgroups'), item); return box; }
+  const st = viewState(cat, item);
+  const gs = el('div', 'kgroups');
+  gs.setAttribute('role', 'group');
+  gs.setAttribute('aria-label', t('group'));
+  item.groups.forEach(function (g) {
+    const b = el('button', null, gfFree(item) ? loc(g.name) : t('group') + ' ' + loc(g.name));
+    b.type = 'button';
+    b.setAttribute('aria-pressed', g.id === st.g ? 'true' : 'false');
+    b.addEventListener('click', function () { st.g = g.id; st.d = -1; redraw(); });
+    gs.appendChild(b);
+  });
+  box.insertBefore(gs, box.firstChild.nextSibling);
+  return box;
+};
+const programItemGroupsKnown = programItem;
+programItem = function (kid, l, i) {
+  const box = programItemGroupsKnown(kid, l, i);
+  gfLabels(box.querySelector('.kgroups:not(.kmode)'), l.item);
+  return box;
+};
+// WhatsApp: «Шахмат (Аптасына 2 рет)» вместо «Шахмат (Топ Аптасына 2 рет)» — только у кружков с группой без расписания
+const programMessageGroupsKnown = programMessage;
+programMessage = function () {
+  let text = programMessageGroupsKnown();
+  programLines(curKid()).forEach(function (l) {
+    if (!gfFree(l.item)) return;
+    const g = findGroup(l.item, l.e.g);
+    if (g) text = text.split(' (' + t('group') + ' ' + loc(g.name) + ')').join(' (' + loc(g.name) + ')');
+  });
+  return text;
+};
+const renderItemGroupsKnown = renderItem;
+renderItem = function (screen, cat, item, app) {
+  renderItemGroupsKnown(screen, cat, item, app);
+  if (!gfGrouped(item) || priceOf(item, viewState(cat, item).g).unit !== 'none') return;
+  const box = screen.querySelector('.kprice');
+  if (!box) return;
+  box.textContent = '';
+  box.classList.add('kask');
+  const d = el('div');
+  d.appendChild(el('p', 'price-big', t('priceAsk')));
+  box.appendChild(d);
+};
+
 // ─────────── Фото кружков (settings.clubPhotos: true) ───────────
 // Вставляет сборка (tools/build.js, место KIDS_PHOTOS в конце kids.js) только детскому центру с фото; без настройки кода нет.
 // Фото — файлы dist/<id>/photos/ (tools/kids-photos.js, список — clients/<id>/source/foto-spisok.md), в коде только карта:
@@ -4799,7 +4947,7 @@ render = function (route, direction) {
     kbackWatch = function () { window.removeEventListener('scroll', onScroll); };
   }
 };
-const KIDS_WAVE_BG = "./photos/hero-bg.webp?v=b7bab7a4bf"; // рисунки шапки «Волна» (отдельный файл)
+const KIDS_WAVE_BG = "./photos/hero-bg.webp?v=0b50d587b3"; // рисунки шапки «Волна» (отдельный файл)
 
 // ─────────── Шапка «Волна» (settings.heroStyle: "wave", 24.11.2026, первое — akyldy-balakai) ───────────
 // Вставляет сборка (tools/build.js, место KIDS_WAVE) только у детского центра с heroStyle: "wave"; иначе кода нет.
@@ -4898,6 +5046,29 @@ clubRow = function (cat, item) {
   if (info && price) info.appendChild(price);
   return row;
 };
+
+// ─────────── Без автоперевода браузера (25.11.2026, задание 04 akyldy-balakai; у всех сайтов, место NO_TRANSLATE) ───────────
+// Chrome и Яндекс переводили название «Ақылды Балақай» → «Умный ребёнок». У сайта свой переключатель языка, перевод не нужен:
+// в шаблоне — <html translate="no"> и <meta name="google" content="notranslate">; здесь — ещё и на элементах с названием
+// (шапка, логотип, подвал, окно QR): class="notranslate" и translate="no" — для переводчиков, которые смотрят только на элемент.
+// Экраны перерисовываются — новые элементы помечаются при появлении (MutationObserver). Смена языка меняет только lang.
+(function () {
+  const NT_SEL = '.salon, .kname, .mono, .copy, .qr-name';
+  function ntMark(node) {
+    if (!node || node.nodeType !== 1) return;
+    const list = Array.prototype.slice.call(node.querySelectorAll(NT_SEL));
+    if (node.matches && node.matches(NT_SEL)) list.push(node);
+    list.forEach(function (n) {
+      n.classList.add('notranslate');
+      n.setAttribute('translate', 'no');
+    });
+  }
+  ntMark(document.body);
+  if (!window.MutationObserver) return;
+  new MutationObserver(function (records) {
+    records.forEach(function (r) { Array.prototype.forEach.call(r.addedNodes, ntMark); });
+  }).observe(document.body, { childList: true, subtree: true });
+})();
 
 init();
 </script>
