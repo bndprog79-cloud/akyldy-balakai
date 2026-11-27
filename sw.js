@@ -11,7 +11,7 @@
  */
 'use strict';
 
-const CACHE_VERSION = '36dcbc8915';
+const CACHE_VERSION = '32cd070a9e';
 const CACHE_PREFIX = 'akyldy-balakai-';
 const CACHE = CACHE_PREFIX + CACHE_VERSION;
 const PAGE = './';
