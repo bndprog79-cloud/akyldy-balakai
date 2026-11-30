@@ -1004,12 +1004,6 @@
     .kclub, .kage { transition: none; }
   }
 
-/* Кружок без цены (engine/kids/no-price.js): «Бағасы нақтыланады» вместо суммы — мельче цены */
-  .kprice.kask .price-big { font-size: 22px; line-height: 1.2; letter-spacing: 0; }
-
-/* Группа без своей цены (engine/kids/groups-free.js): «Бағасы нақтыланады» вместо суммы — мельче цены */
-  .kprice.kask .price-big { font-size: 22px; line-height: 1.2; letter-spacing: 0; }
-
 /* ── Фото кружков (settings.clubPhotos; engine/kids/photos.js). Цвета — переменные: затемнение под белым текстом, окно просмотра ── */
   :root {
     --kp-on-photo: #FFFFFF; --kp-scrim: rgba(5, 30, 19, .86); --kp-scrim-0: rgba(5, 30, 19, 0); --kp-text-shadow: rgba(0, 0, 0, .45);
@@ -1665,12 +1659,12 @@ const priceData = {
         {
           id: "kesh",
           name: { ru: "Вечерняя группа", kk: "Кешкі топ" },
-          // Дс, Ср, Жм 17:00–19:00, 39 000 (ответ центра 27.11.2026, sverka № 13). Скидка −20% до 25.12 — только текстом
-          // (promo у kids на экране пока не показывается)
+          // Дс, Ср, Жм 17:00–19:00, 39 000 — подтверждено центром 30.11.2026 («кешке льготный уақыт 39мың аптасы 3күн 2сағаттан»,
+          // sverka № 13, 38). Скидка −20% до 25.12 — только текстом (promo у kids на экране пока не показывается)
           age: [5, 6], duration: 120, perWeek: 3,
           price: { amount: 39000, unit: "month" },
           schedule: { mon: ["17:00–19:00"], wed: ["17:00–19:00"], fri: ["17:00–19:00"] },
-          desc: { ru: "📍 4 блок · До 25 декабря −20% (31 200 ₸). Курс с сентября по май. Для детей, пришедших в середине года, открываем новую группу.", kk: "📍 4 блок · 25 желтоқсанға дейін −20% (31 200 ₸). Курс қыркүйектен мамырға дейін. Жыл ортасында келген балаларға жаңа топ ашылады." }
+          desc: { ru: "📍 4 блок · Удобное время для детей после садика. До 25 декабря −20% (31 200 ₸). Курс с сентября по май. Для детей, пришедших в середине года, открываем новую группу.", kk: "📍 4 блок · Бала бақшадан кейін келетін балаларға ыңғайлы уақыт. 25 желтоқсанға дейін −20% (31 200 ₸). Курс қыркүйектен мамырға дейін. Жыл ортасында келген балаларға жаңа топ ашылады." }
         }
       ]
     },
@@ -1685,17 +1679,25 @@ const priceData = {
         {
           id: "prodlenka",
           name: { ru: "Продленка · 1–4 классы", kk: "Продленка · 1–4 сынып" },
-          // Две группы (ответ центра 27.11.2026: «80 мың — тамақ, развозка кірмейді»); время — «расписание по группе уточняется»
-          // (sverka № 9, 29; подтверждено центром 27.11.2026 — цены первой строкой desc, задание 07). Возраст по классам не пересчитывается (без age — «уточняется»)
+          // Ответ центра 30.11.2026 (sverka № 9, 29, 39): 80 000 — ребёнок приходит сам, 09:00–12:00 или 14:00–17:00;
+          // 100 000 — забирают из школы, кормят, 08:00–13:00 или 13:00–18:00; Дс–Жм (задание 08, вариант а — 4 группы;
+          // время в названии группы — иначе две пары одинаковых кнопок; на 360 px читается).
+          // «2 үйірмеге қатысатын» у 100 000 — неясно (sverka № 49), в тексте — прежняя скидка 50%. Возраст по классам не пересчитывается
           perWeek: 5,
           price: { amount: 80000, unit: "month" },
           groups: [
-            { id: "jai", name: { ru: "Без питания и развозки", kk: "Тамақ пен развозкасыз" }, perWeek: 5, price: { amount: 80000, unit: "month" } },
-            { id: "razvozka", name: { ru: "С питанием и развозкой", kk: "Тамақ + развозка" }, perWeek: 5, price: { amount: 100000, unit: "month" } }
+            { id: "sam-1", name: { ru: "Приходит сам · 9–12", kk: "Өзі келеді · 9–12" }, perWeek: 5, duration: 180, price: { amount: 80000, unit: "month" },
+              schedule: { mon: ["09:00–12:00"], tue: ["09:00–12:00"], wed: ["09:00–12:00"], thu: ["09:00–12:00"], fri: ["09:00–12:00"] } },
+            { id: "sam-2", name: { ru: "Приходит сам · 14–17", kk: "Өзі келеді · 14–17" }, perWeek: 5, duration: 180, price: { amount: 80000, unit: "month" },
+              schedule: { mon: ["14:00–17:00"], tue: ["14:00–17:00"], wed: ["14:00–17:00"], thu: ["14:00–17:00"], fri: ["14:00–17:00"] } },
+            { id: "mektep-1", name: { ru: "Из школы + питание · 8–13", kk: "Мектептен + тамақ · 8–13" }, perWeek: 5, duration: 300, price: { amount: 100000, unit: "month" },
+              schedule: { mon: ["08:00–13:00"], tue: ["08:00–13:00"], wed: ["08:00–13:00"], thu: ["08:00–13:00"], fri: ["08:00–13:00"] } },
+            { id: "mektep-2", name: { ru: "Из школы + питание · 13–18", kk: "Мектептен + тамақ · 13–18" }, perWeek: 5, duration: 300, price: { amount: 100000, unit: "month" },
+              schedule: { mon: ["13:00–18:00"], tue: ["13:00–18:00"], wed: ["13:00–18:00"], thu: ["13:00–18:00"], fri: ["13:00–18:00"] } }
           ],
           desc: {
-            ru: "80 000 ₸ — без питания и развозки. 100 000 ₸ — с питанием и развозкой. 📍 6 подъезд · Для 1–4 классов, Пн–Пт. Расписание уточняется по группе. Домашнее задание, скорость чтения, каллиграфия, диктант, математика, английский, русский язык. Продленка + 2 кружка — скидка 50% на кружки.",
-            kk: "80 000 ₸ — тамақ пен развозкасыз. 100 000 ₸ — тамақ пен развозка кіреді. 📍 6 подъезд · 1–4 сынып, Дс–Жм. Кесте топқа қарай нақтыланады. Үй жұмысын орындау, оқу жылдамдығы, каллиграфия, диктант, математика, ағылшын тілі, орыс тілі. Продленка + 2 үйірме — үйірмелерге 50% жеңілдік."
+            ru: "80 000 ₸ — ребёнок приходит сам: 9:00–12:00 или 14:00–17:00. 100 000 ₸ — забираем из школы, кормим: 8:00–13:00 или 13:00–18:00. 📍 6 подъезд · Для 1–4 классов, Пн–Пт. Домашнее задание, скорость чтения, каллиграфия, диктант, математика, английский, русский язык. Продленка + 2 кружка — скидка 50% на кружки.",
+            kk: "80 000 ₸ — бала өзі келеді: 9:00–12:00 немесе 14:00–17:00. 100 000 ₸ — мектептен алып келеміз, тамақ береміз: 8:00–13:00 немесе 13:00–18:00. 📍 6 подъезд · 1–4 сынып, Дс–Жм. Үй жұмысын орындау, оқу жылдамдығы, каллиграфия, диктант, математика, ағылшын тілі, орыс тілі. Продленка + 2 үйірме — үйірмелерге 50% жеңілдік."
           }
         }
       ]
@@ -1746,13 +1748,14 @@ const priceData = {
           id: "english",
           illustration: "kids-english",
           name: { ru: "Английский язык", kk: "Ағылшын тілі" },
-          // 30 000 (3 рет) — как в таблице центра (sverka № 31)
-          price: { amount: 25000, unit: "month" },
+          // 3 рет 30 000, 60 мин — подтверждено центром 30.11.2026; 2 рет — 20 000 (было 25 000; ответ центра 30.11.2026,
+          // sverka № 31, 38). Қазақ / орыс 2 рет — 25 000 не менялись (sverka № 48)
+          price: { amount: 20000, unit: "month" },
           desc: { ru: "📍 4 блок · Для 2–11 классов. Расписание составляем вместе с родителями.", kk: "📍 4 блок · 2–11 сынып оқушыларына. Кесте ата-анамен келісіліп жасалады." },
           groups: [
             { id: "3", name: { ru: "3 раза в неделю", kk: "Аптасына 3 рет" }, perWeek: 3, duration: 60, price: { amount: 30000, unit: "month" },
               schedule: { mon: [], wed: [], fri: [] } },
-            { id: "2", name: { ru: "2 раза в неделю", kk: "Аптасына 2 рет" }, perWeek: 2, duration: 60, price: { amount: 25000, unit: "month" },
+            { id: "2", name: { ru: "2 раза в неделю", kk: "Аптасына 2 рет" }, perWeek: 2, duration: 60, price: { amount: 20000, unit: "month" },
               schedule: { tue: [], thu: [] } }
           ]
         },
@@ -1830,15 +1833,11 @@ const priceData = {
         {
           id: "taekwondo",
           name: { ru: "Таэквондо ITF", kk: "Таеквондо ITF" },
-          // Афиша от центра (photos/taekwondo-afisha.jpeg — как фото не ставится). Цены нет — «нақтыланады»; телефон и имя тренера
-          // не пишутся — запись через WhatsApp центра (sverka № 36)
-          age: [4, 17], duration: 60,
-          groups: [
-            { id: "18", name: { ru: "18:00–19:00", kk: "18:00–19:00" }, perWeek: 3,
-              schedule: { mon: ["18:00–19:00"], wed: ["18:00–19:00"], fri: ["18:00–19:00"] } },
-            { id: "19", name: { ru: "19:00–20:00", kk: "19:00–20:00" }, perWeek: 3,
-              schedule: { mon: ["19:00–20:00"], wed: ["19:00–20:00"], fri: ["19:00–20:00"] } }
-          ],
+          // Ответ центра 30.11.2026 (sverka № 36): одна группа — Дс·Ср·Жм 18:30–19:30, айына 20 000 (вместо двух групп старой афиши
+          // photos/taekwondo-afisha.jpeg — как фото не ставится). Телефон и имя тренера не пишутся — запись через WhatsApp центра
+          age: [4, 17], duration: 60, perWeek: 3,
+          price: { amount: 20000, unit: "month" },
+          schedule: { mon: ["18:30–19:30"], wed: ["18:30–19:30"], fri: ["18:30–19:30"] },
           desc: { ru: "📍 6 подъезд · Первая тренировка бесплатно. На русском и казахском.", kk: "📍 6 подъезд · Бірінші жаттығу тегін. Орыс және қазақ тілінде." }
         },
         {
@@ -1869,33 +1868,36 @@ const priceData = {
           id: "robot",
           illustration: "kids-robot",
           name: { ru: "Робототехника", kk: "Робототехника" },
-          age: [5, 17], duration: 60, perWeek: 1,
-          price: { amount: 25000, unit: "month" },
-          schedule: { sat: ["10:00–11:00"] },
+          // Сб 09:30–11:00, айына 20 000 — ответ центра 30.11.2026 (sverka № 44); возраст 5+ — по таблице 27.11 (не ответили, № 51)
+          age: [5, 17], duration: 90, perWeek: 1,
+          price: { amount: 20000, unit: "month" },
+          schedule: { sat: ["09:30–11:00"] },
           desc: { ru: "Субботний кружок · 4 занятия в месяц.", kk: "Сенбі күнгі үйірме · айына 4 сабақ." }
         },
         {
           id: "logoped",
           name: { ru: "Логопед", kk: "Логопед" },
-          // Афиша центра «Логопед сабақтары»: бір айлық курс 56 000 ₸ = 8 сабақ × 7 000 ₸ (sverka № 27); Сб, Жс 9:00-ден бастап,
-          // күндізгі уақытта — дни без часов. Без диагнозов и медицинских обещаний; телефон логопеда с афиши не ставится
+          // 7 000 ₸ за занятие, индивидуально — ответ центра 30.11.2026 («Логопед бағасы 7000тг индивид», sverka № 27, 45); логопед один,
+          // логопеда-дефектолога нет (на сайте не пишется). Сб, Жс 9:00-ден бастап, күндізгі уақытта — дни без часов.
+          // Без диагнозов и медицинских обещаний; телефон логопеда с афиши не ставится
           age: [3, 17], duration: 60, perWeek: 2,
-          price: { amount: 56000, unit: "month" },
+          price: { amount: 7000, unit: "lesson" },
           schedule: { sat: [], sun: [] },
           desc: {
-            ru: "Сб, Вс — с 9:00, в дневное время. Одно занятие — 7 000 ₸. Правильное звукопроизношение, связная речь, словарь, грамматика, подготовка к школе. Индивидуально, на казахском или русском.",
-            kk: "Сб, Жс — 9:00-ден бастап, күндізгі уақытта. Бір сабақ — 7 000 ₸. Дыбыстарды дұрыс айту, сөйлеу тілін дамыту, сөздік қорын молайту, грамматикалық құрылым, мектепке дайындық. Жеке сабақ, қазақ немесе орыс тілінде."
+            ru: "Сб, Вс — с 9:00, в дневное время. Правильное звукопроизношение, связная речь, словарь, грамматика, подготовка к школе. Индивидуально, на казахском или русском.",
+            kk: "Сб, Жс — 9:00-ден бастап, күндізгі уақытта. Дыбыстарды дұрыс айту, сөйлеу тілін дамыту, сөздік қорын молайту, грамматикалық құрылым, мектепке дайындық. Жеке сабақ, қазақ немесе орыс тілінде."
           }
         },
         {
           id: "qissa",
           name: { ru: "Қисса — чтение и ораторское искусство", kk: "Қисса оқу — шешендік өнер" },
-          // Афиша центра («Хәкім оқу орталығы»): сабақ 13:00, по смыслу — сенбі (афиша «10 қазан 13:00» = сенбі). Конец занятия
-          // не указан — время в desc, не в schedule (движку нужно «с–по»); perWeek 1 — по смыслу. Цена и возраст — нақтыланады
+          // Ответ центра 30.11.2026 (sverka № 46): «Қисса оқу суббота 11:00 4сабақ 20мың». Конец занятия не указан — время в desc,
+          // не в schedule (движку нужно «с–по»); perWeek 1 — по смыслу. Возраст — нақтыланады (sverka № 51)
           perWeek: 1,
+          price: { amount: 20000, unit: "month" },
           desc: {
-            ru: "Суббота, 13:00. Развиваем воображение ребёнка и учим красиво говорить.",
-            kk: "Сенбі, 13:00. Баланың қиялын ұштау, шешен сөйлеуге үйрету."
+            ru: "Суббота, 11:00 · 4 занятия в месяц. Развиваем воображение ребёнка и учим красиво говорить.",
+            kk: "Сенбі, 11:00 · айына 4 сабақ. Баланың қиялын ұштау, шешен сөйлеуге үйрету."
           }
         }
       ]
@@ -4542,112 +4544,6 @@ const fitsAgeKnown = fitsAge;
 fitsAge = function (item, years) { return kNoAge(item) || fitsAgeKnown(item, years); };
 const freqTextKnown = freqText;
 freqText = function (item, gid) { return perWeekOf(item, gid) === undefined ? t('freqAsk') : freqTextKnown(item, gid); };
-
-// ─────────── Кружок без цены (22.11.2026, первое — novaline) ───────────
-// Вставляет сборка (tools/build.js, место KIDS_NO_PRICE) только если у кружка нет price; иначе кода нет.
-// Вместо цены — ui.priceAsk («Бағасы нақтыланады / Цена уточняется»): в списках, на плитках, в карточке, в программе
-// и в сообщении WhatsApp. В итог «в месяц» и в почасовые такой кружок не входит.
-const NO_PRICE = { amount: 0, unit: 'none' };
-const priceOfPriced = priceOf;
-priceOf = function (item, gid) { return priceOfPriced(item, gid) || NO_PRICE; };
-const priceTextPriced = priceText;
-priceText = function (item, gid) { return item.price ? priceTextPriced(item, gid) : t('priceAsk'); };
-const renderItemPriced = renderItem;
-renderItem = function (screen, cat, item, app) {
-  renderItemPriced(screen, cat, item, app);
-  if (item.price) return;
-  const box = screen.querySelector('.kprice');
-  if (!box) return;
-  box.textContent = '';
-  box.classList.add('kask');
-  const d = el('div');
-  d.appendChild(el('p', 'price-big', t('priceAsk')));
-  box.appendChild(d);
-};
-
-// ─────────── Группы без расписания (25.11.2026, первое — akyldy-balakai) ───────────
-// Вставляет сборка (tools/build.js, место KIDS_GROUPS_FREE) только если у кружка есть группа без schedule (варианты «2 / 3 рет»,
-// «жеке / топпен», дни не известны); иначе кода нет и сайты остальных не меняются.
-//   В карточке выбор группы виден и без расписания (кнопки над «Кестесі нақтыланады»). У такого кружка подпись кнопки — только
-//   название группы, без слова ui.group («Топ / Группа»): в карточке, в программе и в WhatsApp (задание 04: «Аптасына 2 рет», «Жеке»).
-//   Группа без своей price не берёт цену кружка — ui.priceAsk («Бағасы нақтыланады»): в карточке, в программе, в WhatsApp;
-//   в итог «в месяц» не входит. В списках и на плитках (без группы) — «от» меньшей из цен групп со своей price.
-const GF_NO_PRICE = { amount: 0, unit: 'none' };
-function gfGrouped(item) { return (item.groups || []).length > 0; }
-const priceOfGroupsKnown = priceOf;
-priceOf = function (item, gid) {
-  if (!gfGrouped(item)) return priceOfGroupsKnown(item, gid);
-  const g = findGroup(item, gid);
-  return (g && g.price) || GF_NO_PRICE;
-};
-const priceTextGroupsKnown = priceText;
-priceText = function (item, gid) {
-  if (!gfGrouped(item) || !item.price) return priceTextGroupsKnown(item, gid);
-  if (gid !== undefined) {
-    const p = priceOf(item, gid);
-    return p.unit === 'none' ? t('priceAsk') : formatAmount(p.amount) + unitShort(p);
-  }
-  const ps = item.groups.filter(function (g) { return g.price && g.price.unit === item.price.unit; })
-    .map(function (g) { return g.price.amount; });
-  if (!ps.length) return t('priceAsk');
-  const lo = Math.min.apply(null, ps);
-  const text = formatAmount(lo) + unitShort(item.price);
-  return ps.some(function (a) { return a !== lo; }) ? fill(t('priceFrom'), { price: text }) : text;
-};
-// Кружок, у которого есть группа без расписания; подписи кнопок групп — без слова «Топ / Группа»
-function gfFree(item) { return (item.groups || []).some(function (g) { return !g.schedule; }); }
-function gfLabels(gs, item) {
-  if (!gs || !gfFree(item)) return;
-  Array.prototype.forEach.call(gs.querySelectorAll('button'), function (b, i) { if (item.groups[i]) b.textContent = loc(item.groups[i].name); });
-}
-const scheduleBlockGroupsKnown = scheduleBlock;
-scheduleBlock = function (cat, item) {
-  const box = scheduleBlockGroupsKnown(cat, item);
-  if ((item.groups || []).length < 2) return box;
-  if (box.querySelector('.kgroups')) { gfLabels(box.querySelector('.kgroups'), item); return box; }
-  const st = viewState(cat, item);
-  const gs = el('div', 'kgroups');
-  gs.setAttribute('role', 'group');
-  gs.setAttribute('aria-label', t('group'));
-  item.groups.forEach(function (g) {
-    const b = el('button', null, gfFree(item) ? loc(g.name) : t('group') + ' ' + loc(g.name));
-    b.type = 'button';
-    b.setAttribute('aria-pressed', g.id === st.g ? 'true' : 'false');
-    b.addEventListener('click', function () { st.g = g.id; st.d = -1; redraw(); });
-    gs.appendChild(b);
-  });
-  box.insertBefore(gs, box.firstChild.nextSibling);
-  return box;
-};
-const programItemGroupsKnown = programItem;
-programItem = function (kid, l, i) {
-  const box = programItemGroupsKnown(kid, l, i);
-  gfLabels(box.querySelector('.kgroups:not(.kmode)'), l.item);
-  return box;
-};
-// WhatsApp: «Шахмат (Аптасына 2 рет)» вместо «Шахмат (Топ Аптасына 2 рет)» — только у кружков с группой без расписания
-const programMessageGroupsKnown = programMessage;
-programMessage = function () {
-  let text = programMessageGroupsKnown();
-  programLines(curKid()).forEach(function (l) {
-    if (!gfFree(l.item)) return;
-    const g = findGroup(l.item, l.e.g);
-    if (g) text = text.split(' (' + t('group') + ' ' + loc(g.name) + ')').join(' (' + loc(g.name) + ')');
-  });
-  return text;
-};
-const renderItemGroupsKnown = renderItem;
-renderItem = function (screen, cat, item, app) {
-  renderItemGroupsKnown(screen, cat, item, app);
-  if (!gfGrouped(item) || priceOf(item, viewState(cat, item).g).unit !== 'none') return;
-  const box = screen.querySelector('.kprice');
-  if (!box) return;
-  box.textContent = '';
-  box.classList.add('kask');
-  const d = el('div');
-  d.appendChild(el('p', 'price-big', t('priceAsk')));
-  box.appendChild(d);
-};
 
 // ─────────── Фото кружков (settings.clubPhotos: true) ───────────
 // Вставляет сборка (tools/build.js, место KIDS_PHOTOS в конце kids.js) только детскому центру с фото; без настройки кода нет.
