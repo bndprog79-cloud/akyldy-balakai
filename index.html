@@ -1168,6 +1168,28 @@
   .klist .row.kfit { min-width: 0; }
   .klist .row.kfit .name { overflow-wrap: break-word; }
   .klist .row.kfit .price { display: block; margin-top: 5px; text-align: left; white-space: normal; max-width: none; font-size: 15px; line-height: 1.25; }
+
+/* ── «Ерекшелігіміз» — trust под шапкой (settings.trustTop: true, 02.12.2026, первое — akyldy-balakai; место KIDS_TRUST_TOP_CSS,
+     без настройки — пусто). Карточки — лентой вбок (видно полторы: намёк, что можно листать), с прилипанием к краю; лента — до краёв
+     экрана, первая карточка — по краю колонки. Карточка — как строка trust (значок в рамке --gold), текст сверху. ── */
+  .ktrust.ktrust-top { display: block; }
+  .ktrust-top .ktr-row {
+    display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch;
+    margin: 0 -16px; padding: 2px 16px 10px; scroll-padding: 0 16px; scrollbar-width: none;
+  }
+  .ktrust-top .ktr-row::-webkit-scrollbar { display: none; }
+  .ktrust-top .ktr { flex: 0 0 min(68%, 300px); align-items: flex-start; scroll-snap-align: start; min-height: 88px; }
+
+/* ── Кнопки шапки «Волна» на телефоне (02.12.2026, akyldy-balakai: «Қоңырау» обрезалось на 360 px, «Позвонить» — на 390;
+     место KIDS_WAVE_ACTS_CSS, только с heroStyle: "wave", иначе пусто). До 479 px: WhatsApp — во всю ширину, «Қоңырау» и «Бағыт» —
+     вторым рядом в два столбца, подписи целиком. На ПК — как было (три в ряд). ── */
+  @media (max-width: 479px) {
+    .kwave .kacts { grid-template-columns: 1fr 1fr; }
+    .kwave .kact.main { grid-column: 1 / -1; }
+  }
+
+/* ── Строка у режима работы (company.hoursNote, 02.12.2026, первое — akyldy-balakai; место KIDS_HOURS_NOTE_CSS, без поля — пусто) ── */
+  .hours-panel .khours-note { margin: 8px 0 0; padding: 8px 10px; border-radius: 10px; background: var(--surface-2); color: var(--text); font-size: 13.5px; font-weight: 700; line-height: 1.35; }
 </style>
 </head>
 <body>
@@ -1228,8 +1250,7 @@ const priceData = {
     timezone: "Asia/Almaty",
     // Режим работы: Дс–Жм 08:00–21:00 — ответ центра 02.12.2026 «Продленка ғана 18:00 дейін, Үйірмелер 21:00 жүре береді»
     // (sverka № 50); Сб 08:00–18:30 — как в таблице 27.11.2026 (до скольки в Сб — sverka № 54); жексенбі — демалыс (sverka № 7).
-    // Строка «Продленка — до 18:00, кружки — до 21:00» не ставится: company.scheduleNote у kids выводится под расписанием
-    // каждого кружка, а не у режима работы (задание 10)
+    // Строка «Продленка — до 18:00, кружки — до 21:00» — company.hoursNote (ниже; scheduleNote у kids — под расписанием кружка)
     hours: {
       week: {
         mon: { open: "08:00", close: "21:00" },
@@ -1242,6 +1263,8 @@ const priceData = {
       },
       exceptions: []
     },
+    // Строка в панели «Жұмыс уақыты» под днями (ответ центра 02.12.2026, sverka № 50; engine/kids/hours-note.js, задание 07 Дәрібаевтар, D)
+    hoursNote: { ru: "Продленка — до 18:00, кружки — до 21:00", kk: "Продленка — 18:00-ге дейін, үйірмелер — 21:00-ге дейін" },
     // Пробное занятие бесплатное — таблица центра 27.11.2026 (sverka № 15)
     trial: { enabled: true, free: true },
     // «100% кепілдік» — не ставится (sverka № 12). Скидка 50% на другие кружки — детям мектепке даярлық и продленки, цена
@@ -1425,6 +1448,8 @@ const priceData = {
       freqAsk: "Расписание уточняется",
       // ── фото и иконки (clubPhotos; фото центра придут позже) ──
       albumTitle: "Наш центр",
+      trustTitle: "Наши преимущества",
+      albumCenter: "Наш центр",
       albumAll: "Все фото",
       albumCount: "{n} фото",
       photoOf: "{n} из {total}",
@@ -1584,6 +1609,8 @@ const priceData = {
       freqAsk: "Кестесі нақтыланады",
       // ── фото мен белгішелер (clubPhotos; орталық фотолары кейін) ──
       albumTitle: "Біздің орталық",
+      trustTitle: "Ерекшелігіміз",
+      albumCenter: "Біздің орталық",
       albumAll: "Барлық фото",
       albumCount: "{n} фото",
       photoOf: "{n} / {total}",
@@ -1681,6 +1708,8 @@ const priceData = {
       items: [
         {
           id: "prodlenka",
+          // вместо «Жасы нақтыланады» — «1–4 сынып» (центр 02.12.2026; engine/kids/grade.js)
+          grade: { ru: "1–4 класс", kk: "1–4 сынып" },
           name: { ru: "Продленка · ребёнок приходит сам", kk: "Продленка · бала өзі келеді" },
           // Ответ центра 30.11.2026 (sverka № 9, 29, 39): 80 000 — ребёнок приходит сам, без питания; Дс–Жм 09:00–12:00 или 14:00–17:00.
           // Задание 09 (решение Нуржана 30.11.2026): две карточки — одна карточка = одна цена (100 000 — prodlenka-mektep).
@@ -1700,6 +1729,8 @@ const priceData = {
         },
         {
           id: "prodlenka-mektep",
+          // вместо «Жасы нақтыланады» — «1–4 сынып» (центр 02.12.2026: «1кл/4 сынып қала берсін»; engine/kids/grade.js)
+          grade: { ru: "1–4 класс", kk: "1–4 сынып" },
           name: { ru: "Продленка · из школы + питание", kk: "Продленка · мектептен + тамақ" },
           // Ответ центра 30.11.2026: 100 000 — забирают из школы, кормят; Дс–Жм 08:00–13:00 или 13:00–18:00 (задание 09).
           perWeek: 5, duration: 300,
@@ -4570,7 +4601,7 @@ freqText = function (item, gid) { return perWeekOf(item, gid) === undefined ? t(
 // Подменяет: clubArt (строки, «Танымал», программа), renderItem (листание в карточке), renderKidsHome (плитки направлений,
 // альбом после «Танымал»), parseRoute и renderHome (экран #/photos — все фото). Просмотр на весь экран — окно поверх #app,
 // запись в истории (как окно QR): системная «Назад» его закрывает.
-const KIDS_PHOTOS = {"f":[["premium-1","50 70"],["premium-2","50 50"],["premium-3","50 50"],["standart-1","50 60"],["standart-2","50 50"],["ekonom-1","50 50"],["kesh-1","50 40"],["prodlenka-1","50 50"],["prodlenka-mektep-1","50 60"],["suret-1","50 50"],["chess-1","50 50"],["bi-1","50 50"],["bi-2","50 50"],["bi-3","50 50"],["bi-4","50 50"],["bi-5","50 50"],["dombyra-1","50 50"],["dombyra-2","50 50"],["dombyra-3","50 50"],["fortepiano-1","50 50"],["mektep","50 50"],["prodlenka","50 50"],["suret","50 50"],["matematika","50 50"],["kazakh","50 50"],["english","50 50"],["russian","50 50"],["chess","50 50"],["dombyra","50 50"],["fortepiano","50 50"],["robot","50 50"],["lfk","50 50"],["logoped","50 50"],["horeografiya","50 50"],["taekwondo","50 50"],["uyirmeler","50 50"]],"c":{"mektep/premium":[0,1,2,20],"mektep/standart":[3,4,20],"mektep/ekonom":[5,20],"mektep/kesh":[6,20],"prodlenka/prodlenka":[7,21],"prodlenka/prodlenka-mektep":[8,7,21],"uyirmeler/suret":[9,22],"uyirmeler/chess":[10,27],"uyirmeler/bi":[11,12,13,14,15,33],"uyirmeler/dombyra":[16,17,18,28],"uyirmeler/fortepiano":[19,29],"uyirmeler/matematika":[23],"uyirmeler/kazakh":[24],"uyirmeler/english":[25],"uyirmeler/russian":[26],"demalys/robot":[30],"uyirmeler/lfk":[31],"demalys/logoped":[32],"uyirmeler/taekwondo":[34]},"d":{"mektep":20,"prodlenka":21,"uyirmeler":35,"demalys":30},"i":[20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35]};
+const KIDS_PHOTOS = {"f":[["premium-1","50 70"],["premium-2","50 50"],["premium-3","50 50"],["standart-1","50 60"],["standart-2","50 50"],["ekonom-1","50 50"],["kesh-1","50 40"],["prodlenka-1","50 50"],["prodlenka-mektep-1","50 60"],["suret-1","50 60"],["suret-2","50 60"],["suret-3","50 60"],["chess-1","50 50"],["bi-1","50 50"],["bi-2","50 50"],["bi-3","50 50"],["bi-4","50 50"],["bi-5","50 50"],["dombyra-1","50 50"],["dombyra-2","50 50"],["dombyra-3","50 40"],["dombyra-4","50 40"],["dombyra-5","50 50"],["dombyra-6","50 70"],["dombyra-7","50 45"],["dombyra-8","50 50"],["dombyra-9","50 50"],["dombyra-10","50 45"],["logoped-1","50 50"],["logoped-2","50 45"],["logoped-3","50 40"],["logoped-4","50 50"],["logoped-5","50 60"],["logoped-6","50 55"],["fortepiano-1","50 50"],["mektep","50 50"],["prodlenka","50 50"],["suret","50 50"],["matematika","50 50"],["kazakh","50 50"],["english","50 50"],["russian","50 50"],["chess","50 50"],["dombyra","50 50"],["fortepiano","50 50"],["robot","50 50"],["lfk","50 50"],["logoped","50 50"],["horeografiya","50 50"],["taekwondo","50 50"],["uyirmeler","50 50"],["centr-1","50 50"],["centr-2","50 50"],["centr-3","50 50"],["centr-4","50 50"]],"c":{"mektep/premium":[0,1,2,35],"mektep/standart":[3,4,35],"mektep/ekonom":[5,35],"mektep/kesh":[6,35],"prodlenka/prodlenka":[7,36],"prodlenka/prodlenka-mektep":[8,7,36],"uyirmeler/suret":[9,10,11,37],"uyirmeler/chess":[12,42],"uyirmeler/bi":[13,14,15,16,17,48],"uyirmeler/dombyra":[18,19,20,21,22,23,24,25,26,27,43],"demalys/logoped":[28,29,30,31,32,33,47],"uyirmeler/fortepiano":[34,44],"uyirmeler/matematika":[38],"uyirmeler/kazakh":[39],"uyirmeler/english":[40],"uyirmeler/russian":[41],"demalys/robot":[45],"uyirmeler/lfk":[46],"uyirmeler/taekwondo":[49]},"d":{"mektep":35,"prodlenka":36,"uyirmeler":50,"demalys":45},"i":[35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50],"a":[51,52,53,54]};
 const ALBUM_PREVIEW = 5;
 
 function kpSrc(i, suffix) { return 'photos/' + encodeURIComponent(KIDS_PHOTOS.f[i][0] + suffix) + '.webp'; }
@@ -4848,6 +4879,7 @@ function openViewer(list, start) {
       cap.href = itemHash(x.cat, x.item);
       capName.textContent = loc(x.item.name);
     }
+    if (x.center) cap.hidden = true; // фото центра без кружка — без подписи-ссылки (engine/kids/album-center.js)
   }
   box.classList.toggle('one', list.length < 2);
   let raf = 0;
@@ -5013,7 +5045,7 @@ render = function (route, direction) {
     kbackWatch = function () { window.removeEventListener('scroll', onScroll); };
   }
 };
-const KIDS_WAVE_BG = "./photos/hero-bg.webp?v=0b50d587b3"; // рисунки шапки «Волна» (отдельный файл)
+const KIDS_WAVE_BG = "./photos/hero-bg.webp?v=70bd1c9554"; // рисунки шапки «Волна» (отдельный файл)
 
 // ─────────── Шапка «Волна» (settings.heroStyle: "wave", 24.11.2026, первое — akyldy-balakai) ───────────
 // Вставляет сборка (tools/build.js, место KIDS_WAVE) только у детского центра с heroStyle: "wave"; иначе кода нет.
@@ -5111,6 +5143,63 @@ clubRow = function (cat, item) {
   if (name) name.textContent = softHyphens(name.textContent);
   if (info && price) info.appendChild(price);
   return row;
+};
+
+// ─────────── «Ерекшелігіміз» — trust под шапкой (settings.trustTop: true, 02.12.2026, первое — akyldy-balakai) ───────────
+// Вставляет сборка (tools/build.js, место KIDS_TRUST_TOP) только с trustTop: true; иначе кода нет. Блок «доверия»
+// (company.trust) переезжает с низа главной сразу под шапку (под рекламой, если она есть) с заголовком ui.trustTitle
+// («Ерекшелігіміз / Наши преимущества»); карточки — лентой вбок (engine/kids/trust-top.css). Внизу не повторяются.
+// Альбом «Біздің орталық» остаётся после «Танымал» (photos.js ставит его до trust, пока trust ещё внизу).
+const renderKidsHomeNoTrustTop = renderKidsHome;
+renderKidsHome = function (screen) {
+  renderKidsHomeNoTrustTop(screen);
+  const tr = screen.querySelector('.ktrust');
+  const hero = screen.querySelector('.khero');
+  if (!tr || !hero) return;
+  tr.classList.add('ktrust-top');
+  const row = el('div', 'ktr-row');
+  while (tr.firstChild) row.appendChild(tr.firstChild);
+  const head = el('div', 'ksec-head');
+  head.appendChild(el('h2', null, t('trustTitle')));
+  tr.appendChild(head);
+  tr.appendChild(row);
+  let after = hero.nextSibling;
+  while (after && after.classList && after.classList.contains('kpromo')) after = after.nextSibling;
+  screen.insertBefore(tr, after);
+};
+
+// ─────────── Фото центра в альбоме (раздел «## Альбом» в source/foto-spisok.md, 02.12.2026, первое — akyldy-balakai) ───────────
+// Вставляет сборка (tools/build.js, место KIDS_ALBUM_CENTER) только если в foto-spisok.md есть раздел «## Альбом»; иначе кода нет.
+// Фото без кружка (вход, зал, праздники, собрание) — KIDS_PHOTOS.a (номера в KIDS_PHOTOS.f, tools/kids-photos.js) — в конце альбома
+// «Біздің орталық» и экрана «Все фото». Подпись для экранного чтения — ui.albumCenter; в просмотре на весь экран подписи-ссылки
+// на кружок у них нет (место KIDS_ALBUM_CAP в engine/kids/photos.js, у остальных — пусто).
+const KP_CENTER = KIDS_PHOTOS.a || [];
+const KP_CENTER_NAME = {};
+Object.keys(priceData.ui).forEach(function (l) { KP_CENTER_NAME[l] = priceData.ui[l].albumCenter; });
+const albumListNoCenter = albumList;
+albumList = function () {
+  const out = albumListNoCenter();
+  KP_CENTER.forEach(function (i) { out.push({ i: i, cat: { id: '' }, item: { id: '', name: KP_CENTER_NAME }, center: true }); });
+  return out;
+};
+
+// ─────────── Класс вместо возраста (item.grade, 02.12.2026, первое — akyldy-balakai: продленка «1–4 сынып») ───────────
+// Вставляет сборка (tools/build.js, место KIDS_GRADE) только если у какого-то кружка есть grade { ru, kk }; иначе кода нет.
+// У такого кружка вместо возраста («Жасы нақтыланады») — grade («1–4 сынып») в карточке, списке, «Танымал» и программе.
+// Фильтр по чипам возраста не меняется (кружок без age виден при любом возрасте).
+const ageTextNoGrade = ageText;
+ageText = function (item) { return item && item.grade ? loc(item.grade) : ageTextNoGrade(item); };
+
+// ─────────── Строка у режима работы (company.hoursNote, 02.12.2026, первое — akyldy-balakai) ───────────
+// Вставляет сборка (tools/build.js, место KIDS_HOURS_NOTE) только если в data.js есть company.hoursNote { ru, kk }; иначе кода нет.
+// В панели «Жұмыс уақыты» сразу под списком дней — строка hoursNote («Продленка — 18:00-ге дейін, үйірмелер — 21:00-ге дейін»).
+// Панель перерисовывается каждую минуту (refreshStatus) — строка добавляется при каждой перерисовке. Оформление — hours-note.css.
+const fillHoursPanelNoNote = fillHoursPanel;
+fillHoursPanel = function (panel, date) {
+  fillHoursPanelNoNote(panel, date);
+  const week = panel.querySelector('.week');
+  const p = el('p', 'khours-note', loc(company.hoursNote));
+  if (week && week.nextSibling) panel.insertBefore(p, week.nextSibling); else panel.appendChild(p);
 };
 
 // ─────────── Без автоперевода браузера (25.11.2026, задание 04 akyldy-balakai; у всех сайтов, место NO_TRANSLATE) ───────────
